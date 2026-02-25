@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebMCP Declarative API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        fieldset { max-width: 400px; padding: 15px; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select, textarea { width: 100%; margin-top: 5px; }
+        button { margin-top: 15px; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2>Submit a Technical Issue</h2>
+
+    <form id="support-ticket" 
+          toolname="create_support_ticket" 
+          tooldescription="Submit a new technical support issue to the queue" 
+          toolautosubmit="false">
+        
+        <fieldset>
+            <legend>Ticket Details</legend>
+            
+            <label for="issue_title">Issue Title:</label>
+            <input type="text" id="issue_title" name="issue_title" required 
+                   toolparamtitle="Issue Title" 
+                   toolparamdescription="A short, descriptive title for the issue">
+
+            <label for="severity">Severity Level:</label>
+            <select id="severity" name="severity" 
+                    toolparamtitle="Severity Level" 
+                    toolparamdescription="Urgency of the issue. Must be low or critical.">
+                <option value="low">Low</option>
+                <option value="critical">Critical</option>
+            </select>
+
+            <label for="description">Detailed Description:</label>
+            <textarea id="description" name="description" rows="4" required 
+                      toolparamtitle="Detailed Description" 
+                      toolparamdescription="Comprehensive details, steps to reproduce, and logs about the technical issue"></textarea>
+
+            <button type="submit">Submit to Queue</button>
+        </fieldset>
+    </form>
+
+    <script>
+        // Traditional listener just to prove the form submits successfully when the agent triggers it
+        document.getElementById('support-ticket').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Success! Form submitted by " + (e.agentInvoked ? "an AI Agent" : "a Human"));
+        });
+    </script>
+</body>
+</html>
